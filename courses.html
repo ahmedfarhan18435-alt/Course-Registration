@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course List - Course Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-courses">
+<header>
+  <span class="brand">Course Registration</span>
+  <!-- نفس قائمة التنقل (الـ JS بيخفي اللي مش بتاع دور المستخدم) -->
+  <nav>
+    <a href="index.html" data-role="student">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="schedule.html" data-role="student">My Schedule</a>
+    <a href="admin.html" data-role="admin">Admin</a>
+    <a href="login.html" id="logout">Log out</a>
+  </nav>
+</header>
+<main>
+  <h2>Available courses</h2>
+  <p id="message" class="message"></p>
+  <!-- فورم البحث والفلتر (R4, R5) -->
+  <section class="card">
+    <form id="searchForm" class="row">
+      <div>
+        <label for="search">Search by name or code</label>
+        <input type="text" id="search" placeholder="e.g. CS101">
+      </div>
+      <div>
+        <label for="department">Department</label>
+        <select id="department">
+          <!-- value فاضي = كل الأقسام -->
+          <option value="">All</option>
+          <option>Computer Science</option>
+          <option>Information Systems</option>
+          <option>Business</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Search</button>
+    </form>
+  </section>
+  <div class="table-wrap">
+    <!-- الصفوف بيبنيها الـ JS من دالة showCourses -->
+    <table id="coursesTable">
+      <thead>
+        <tr><th>Code</th><th>Course</th><th>Hours</th><th>Time</th><th>Seats left</th><th>Action</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

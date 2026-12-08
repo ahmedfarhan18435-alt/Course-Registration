@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- عشان الصفحة تتظبط على الموبايل -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - Course Registration</title>
+<!-- ربط ملف التصميم -->
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- class الـ body هو اللي بيخلي الـ JS يعرف إحنا في أنهي صفحة (page-login) -->
+<body class="page-login">
+<main>
+  <div class="card auth-card">
+    <h2>Log in</h2>
+    <!-- مكان رسائل الخطأ والنجاح، الـ JS بيملّاه -->
+    <p id="message" class="message"></p>
+    <!-- الـ id=loginForm بيستخدمه الـ JS عشان يتعامل مع الـ submit -->
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+      <button type="submit" class="btn">Log in</button>
+    </form>
+    <p>New student? <a href="signup.html">Create an account</a></p>
+    <p class="hint">Demo accounts (password 1234): student@uni.edu and admin@uni.edu</p>
+  </div>
+</main>
+<!-- ملف الـ JS في آخر الـ body عشان العناصر تكون اتحمّلت قبل ما يشتغل -->
+<script src="script.js"></script>
+</body>
+</html>

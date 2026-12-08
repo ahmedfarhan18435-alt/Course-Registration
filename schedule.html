@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Schedule - Course Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-schedule">
+<header>
+  <span class="brand">Course Registration</span>
+  <nav>
+    <a href="index.html" data-role="student">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="schedule.html" data-role="student">My Schedule</a>
+    <a href="admin.html" data-role="admin">Admin</a>
+    <a href="login.html" id="logout">Log out</a>
+  </nav>
+</header>
+<main>
+  <h2>My schedule</h2>
+  <p id="message" class="message"></p>
+  <!-- الجدول الأسبوعي: صفوف الساعات والخلايا بيبنيها الـ JS -->
+  <div class="table-wrap">
+    <table id="weeklyTable">
+      <thead>
+        <tr><th>Time</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <h3>Registered courses</h3>
+  <!-- جدول المواد المسجلة، وفيه زراير Drop بيعملها الـ JS -->
+  <div class="table-wrap">
+    <table id="registeredTable">
+      <thead>
+        <tr><th>Code</th><th>Course</th><th>Hours</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <!-- زرار الطباعة: بينادي window.print() والـ CSS بيخفي الزراير وقت الطباعة -->
+  <button type="button" class="btn secondary" id="printBtn">Print schedule</button>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

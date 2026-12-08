@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Up - Course Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-signup">
+<main>
+  <div class="card auth-card">
+    <h2>Create student account</h2>
+    <p id="message" class="message"></p>
+    <form id="signupForm">
+      <label for="fullName">Full name</label>
+      <input type="text" id="fullName" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="major">Major</label>
+      <!-- التخصص: القيم دي نفس أقسام المواد -->
+      <select id="major">
+        <option>Computer Science</option>
+        <option>Information Systems</option>
+        <option>Business</option>
+      </select>
+      <label for="password">Password</label>
+      <!-- minlength="4": المتصفح نفسه بيمنع باسورد أقصر من 4 حروف -->
+      <input type="password" id="password" required minlength="4">
+      <button type="submit" class="btn">Sign up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

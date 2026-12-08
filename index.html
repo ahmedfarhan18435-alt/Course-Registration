@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Dashboard - Course Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-dashboard">
+<header>
+  <span class="brand">Course Registration</span>
+  <!-- القائمة دي متكررة في كل الصفحات.
+       data-role بيحدد مين يشوف الرابط: الـ JS بيخفي الروابط اللي مش بتاعة دور المستخدم.
+       الرابط من غير data-role (Courses) بيظهر للاتنين.
+       id="logout" بيستخدمه الـ JS عشان يمسح المستخدم عند الخروج -->
+  <nav>
+    <a href="index.html" data-role="student">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="schedule.html" data-role="student">My Schedule</a>
+    <a href="admin.html" data-role="admin">Admin</a>
+    <a href="login.html" id="logout">Log out</a>
+  </nav>
+</header>
+<main>
+  <!-- الـ JS بيغيّر النص ده لاسم الطالب -->
+  <h2 id="welcome">Welcome, Student</h2>
+  <p id="message" class="message"></p>
+  <!-- كروت الإحصائيات: الأرقام بيملّاها الـ JS -->
+  <section class="stats">
+    <div class="card stat"><strong id="courseCount">0</strong><span>Registered courses</span></div>
+    <div class="card stat"><strong id="creditHours">0</strong><span>Credit hours</span></div>
+  </section>
+  <section class="card">
+    <h3>Quick actions</h3>
+    <a href="courses.html" class="btn">Browse courses</a>
+    <a href="schedule.html" class="btn secondary">View my schedule</a>
+  </section>
+  <h3>My registered courses</h3>
+  <div class="table-wrap">
+    <!-- الـ tbody فاضي والـ JS بيبني الصفوف فيه -->
+    <table id="dashTable">
+      <thead>
+        <tr><th>Code</th><th>Course</th><th>Hours</th><th>Time</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

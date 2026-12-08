@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard - Course Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-admin">
+<header>
+  <span class="brand">Course Registration</span>
+  <nav>
+    <a href="index.html" data-role="student">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="schedule.html" data-role="student">My Schedule</a>
+    <a href="admin.html" data-role="admin">Admin</a>
+    <a href="login.html" id="logout">Log out</a>
+  </nav>
+</header>
+<main>
+  <h2>Admin dashboard</h2>
+  <p id="message" class="message"></p>
+  <section class="card">
+    <!-- العنوان بيتغير بين "Add course" و "Edit course XXX" حسب الوضع -->
+    <h3 id="formTitle">Add course</h3>
+    <!-- نفس الفورم للإضافة والتعديل -->
+    <form id="courseForm">
+      <div class="row">
+        <div><label for="code">Code</label><input type="text" id="code" required></div>
+        <div><label for="name">Name</label><input type="text" id="name" required></div>
+        <div>
+          <label for="dept">Department</label>
+          <select id="dept">
+            <option>Computer Science</option>
+            <option>Information Systems</option>
+            <option>Business</option>
+          </select>
+        </div>
+        <!-- min / max بيحدوا القيم المسموحة، و value هي القيمة الافتراضية -->
+        <div><label for="hours">Credit hours</label><input type="number" id="hours" min="1" max="6" value="3"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="day">Day</label>
+          <select id="day"><option>Sun</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option></select>
+        </div>
+        <!-- ساعة البداية من 8 لـ 16 (نفس نطاق الجدول الأسبوعي) -->
+        <div><label for="startHour">Start hour</label><input type="number" id="startHour" min="8" max="16" value="10"></div>
+        <div><label for="capacity">Capacity</label><input type="number" id="capacity" min="1" value="30"></div>
+      </div>
+      <button type="submit" class="btn">Save course</button>
+      <!-- type="reset" بيفضي الفورم، والـ JS بيرجّعه لوضع الإضافة -->
+      <button type="reset" class="btn secondary">Clear form</button>
+    </form>
+  </section>
+  <div class="table-wrap">
+    <!-- جدول المواد مع زراير Edit و Delete (بيبنيه الـ JS) -->
+    <table id="adminTable">
+      <thead>
+        <tr><th>Code</th><th>Course</th><th>Department</th><th>Time</th><th>Enrolled / Capacity</th><th>Actions</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

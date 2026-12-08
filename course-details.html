@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Details - Course Registration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-details">
+<header>
+  <span class="brand">Course Registration</span>
+  <nav>
+    <a href="index.html" data-role="student">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="schedule.html" data-role="student">My Schedule</a>
+    <a href="admin.html" data-role="admin">Admin</a>
+    <a href="login.html" id="logout">Log out</a>
+  </nav>
+</header>
+<main>
+  <!-- هنا بتظهر رسايل الأخطاء (مادة مليانة، تعارض، تكرار) -->
+  <p id="message" class="message"></p>
+  <section class="card">
+    <!-- كل العناصر اللي بـ id هنا بيملّاها الـ JS من بيانات المادة -->
+    <h2 id="courseTitle">Course</h2>
+    <!-- dl: قائمة تعريفات (عنوان + قيمة) -->
+    <dl>
+      <dt>Department</dt><dd id="courseDepartment"></dd>
+      <dt>Credit hours</dt><dd id="courseHours"></dd>
+      <dt>Time</dt><dd id="courseTime"></dd>
+      <dt>Seats</dt><dd id="courseSeats"></dd>
+    </dl>
+    <!-- زرار التسجيل: الـ JS بيربطه بالفحوصات (سعة، تكرار، تعارض) -->
+    <button type="button" class="btn" id="registerBtn">Register</button>
+    <a href="courses.html" class="btn secondary">Back to courses</a>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

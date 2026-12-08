@@ -1,0 +1,187 @@
+/* ===== المتغيرات (Variables) =====
+   الألوان متخزنة هنا مرة واحدة وبتتستخدم في كل الملف بـ var(--اسم)
+   لو عايز تغيّر لون الموقع كله غيّره من هنا بس */
+:root {
+  --bg: #f2f5f7;          /* خلفية الصفحة */
+  --ink: #14232e;         /* لون النص الأساسي والهيدر */
+  --muted: #5b6b77;       /* نص خفيف (تلميحات) */
+  --card: #ffffff;        /* خلفية الكروت */
+  --line: #d9e1e7;        /* لون الحدود */
+  --accent: #0f6e6e;      /* اللون الرئيسي (الزراير والروابط) */
+  --accent-dark: #0a4f4f; /* نفس اللون أغمق عند hover */
+  --danger: #b3382c;      /* أحمر للأخطاء والحذف */
+  --success: #1f7a4d;     /* أخضر للنجاح */
+  --warning: #b7791f;     /* أصفر للتنبيهات */
+}
+
+/* ===== الأساسيات (Base) ===== */
+/* border-box: الـ padding والحدود داخل العرض المحدد، عشان الحسابات تبقى أسهل */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+h2, h3 { margin: 0 0 0.6rem; line-height: 1.2; }
+a { color: var(--accent); font-weight: 600; }
+ul { padding-left: 1.2rem; margin: 0; }
+
+/* إطار أصفر واضح لما العنصر ياخد focus بالكيبورد (مهم لإمكانية الوصول) */
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+/* ===== الهيدر والتنقل ===== */
+header {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  display: flex;          /* العناصر جنب بعض */
+  align-items: center;    /* توسيط رأسي */
+  gap: 1rem;
+  flex-wrap: wrap;        /* لو الشاشة ضيقة العناصر تنزل سطر جديد */
+}
+
+/* margin-right: auto بتزق باقي العناصر (الـ nav) لأقصى الطرف التاني */
+.brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; }
+
+nav { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+nav a {
+  color: #cfe0e6;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* الرابط عند hover أو لو هو الصفحة الحالية (class active بيضيفه الـ JS) */
+nav a:hover,
+nav a.active { background: var(--accent); color: #fff; }
+
+/* ===== التخطيط (Layout) ===== */
+/* المحتوى في النص وبأقصى عرض 1000px */
+main { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
+
+/* الكارت: صندوق أبيض بحواف دايرية، بيتكرر في كل الصفحات */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* صفحتي login و signup: المحتوى أضيق ومنزّل شوية من فوق */
+.page-login main,
+.page-signup main { max-width: 420px; margin-top: 3rem; }
+
+.auth-card h2 { margin-bottom: 1rem; }
+.hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+
+/* ===== الفورمات ===== */
+label { display: block; font-weight: 600; margin: 0.8rem 0 0.2rem; }
+
+input, select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit; /* ياخد نفس خط الصفحة */
+}
+
+form button { margin-top: 1rem; }
+
+/* صف بيحط الحقول جنب بعض، ولو مفيش مكان تنزل تحت بعض */
+.row { display: flex; gap: 0.7rem; flex-wrap: wrap; align-items: flex-end; }
+.row > * { flex: 1; min-width: 150px; }
+
+/* ===== الزراير ===== */
+/* .btn بتشتغل على <button> وعلى <a> برضه، فكلهم بنفس الشكل */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--accent-dark); }
+.btn.secondary { background: #e4ecf0; color: var(--ink); }   /* زرار ثانوي رمادي */
+.btn.secondary:hover { background: #d3dfe5; }
+.btn.danger { background: var(--danger); }                   /* زرار أحمر (حذف / Drop) */
+.btn.danger:hover { background: #8f2b21; }
+.btn.small { padding: 0.3rem 0.65rem; font-size: 0.9rem; }   /* زرار صغير داخل الجداول */
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== الرسائل (الـ JS بيضيف success / error / info) ===== */
+.message { padding: 0.7rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.message:empty { display: none; }  /* لو فاضية منعرضهاش */
+.message.success { background: #d9f0e3; color: var(--success); }
+.message.error { background: #f6dcd8; color: var(--danger); }
+.message.info { background: #faebcc; color: var(--warning); }
+
+/* ===== إحصائيات الداشبورد ===== */
+/* grid متجاوب: auto-fit بيرتب الكروت حسب عرض الشاشة، وكل كارت أقل عرض له 170px */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stat { margin-bottom: 0; }
+.stat strong { display: block; font-size: 1.8rem; } /* الرقم الكبير */
+.stat span { color: var(--muted); }
+
+/* ===== الجداول ===== */
+/* overflow-x: auto عشان الجدول يتحرك أفقيًا على الموبايل بدل ما يكسر الصفحة */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid var(--line); }
+th { background: #e9eff2; font-size: 0.9rem; }
+tbody tr:hover { background: #f7fafb; }   /* تظليل الصف عند hover */
+.full { color: var(--danger); font-weight: 600; } /* كلمة Full باللون الأحمر */
+
+/* الجدول الأسبوعي: الـ JS بيضيف class "busy" للخلية اللي فيها محاضرة */
+#weeklyTable td { height: 44px; border-left: 1px solid var(--line); }
+#weeklyTable td.busy {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  /* عشان لون الخلية يظهر في الطباعة (المتصفح بيشيل ألوان الخلفية افتراضيًا) */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ===== صفحة تفاصيل المادة ===== */
+/* dl بقى عمودين: العنوان (140px) والقيمة */
+dl { display: grid; grid-template-columns: 140px 1fr; gap: 0.4rem 1rem; margin: 0 0 1.2rem; }
+dt { font-weight: 600; color: var(--muted); }
+dd { margin: 0; }
+
+/* ===== الشاشات الصغيرة (موبايل) ===== */
+@media (max-width: 600px) {
+  dl { grid-template-columns: 1fr; }  /* عمود واحد بدل اتنين */
+  dt { margin-top: 0.5rem; }
+}
+
+/* ===== الطباعة (لزرار Print schedule) ===== */
+/* نخفي الهيدر والزراير والرسائل وقت الطباعة */
+@media print {
+  header, .btn, .message { display: none; }
+  body { background: #fff; }
+}
